@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+  <meta name="theme-color" content="#f5a623"/>
+  <meta name="description" content="Pulgui Sin Casa — Una aventura microscópica. Dedicado a Jesús Sánchez Fragozo."/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <title>Pulgui Sin Casa 🐾</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ══ SCREEN 1: NOMBRE ══════════════════════════════════════════ -->
+<div id="sName" class="SC on">
+  <div class="ncard">
+    <h1>🐾 PULGUI<br>SIN CASA</h1>
+    <canvas id="nPv" width="54" height="66" style="margin:-8px 0;"></canvas>
+    <p class="sub">Una aventura microscópica de una pulga sin hogar,<br>con metralleta y mucha actitud pasivo-agresiva.</p>
+    <p style="color:#ddd;font-size:14px;">¿Cómo se llama tu pulga?</p>
+    <input id="nInp" type="text" maxlength="12"
+      placeholder="Ej: Pulgui, Dante, Flea..."
+      autocomplete="off" spellcheck="false"/>
+    <span id="nErr"></span>
+    <div class="ctrl-box">
+      <div class="title">📋 CONTROLES</div>
+      <div class="ctrl-row">
+        <span class="kbadge">← →</span> Mover &nbsp;
+        <span class="kbadge">↑ / Z / ESPACIO</span> Saltar
+      </div>
+      <div class="ctrl-row">
+        <span class="kbadge">X / CTRL</span> Disparar &nbsp;
+        <span class="kbadge">Q</span> Cambiar arma
+      </div>
+      <div class="ctrl-row">
+        <span class="kbadge">↑ + saltar encima</span> Pisotear enemigos (stomp)
+      </div>
+    </div>
+    <div class="brow">
+      <button class="B Bg" id="btnOk">¡A jugar! 🔫</button>
+      <button class="B Bk" id="btnSkip">Usar "Pulgui"</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: DEDICATORIA ════════════════════════════════════ -->
+<div id="sDed" class="SC">
+  <canvas id="dedBg" width="800" height="460"></canvas>
+  <div class="ded-wrap">
+    <div class="ded-card">
+      <div class="ded-pre">✦ &nbsp; DEDICATORIA &nbsp; ✦</div>
+      <span class="ded-heart">❤️</span>
+      <div class="ded-line1">Este juego está dedicado con todo el cariño a</div>
+      <div class="ded-name">Jesús Sánchez Fragozo</div>
+      <div class="ded-sub">y sus grandes ideas</div>
+      <div class="ded-quote">
+        "Las mejores aventuras no vienen de ningún libro...<br>
+        vienen de las ideas de las personas que amas."<br><br>
+        Gracias por imaginar mundos increíbles,<br>
+        por inspirar esta historia,<br>
+        y por ser la razón de que Pulgui exista. 🐾
+      </div>
+      <div class="ded-from">— Con amor, Dolche Sanchez (DMSF)</div>
+    </div>
+    <div style="margin-top:32px;">
+      <button class="B Bg" id="btnDedNext" style="min-width:200px;font-size:16px;padding:14px 36px;">
+        Comenzar ▶
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: INTRO ══════════════════════════════════════════ -->
+<div id="sIntro" class="SC">
+  <canvas id="iCv" width="800" height="460"></canvas>
+  <div class="ibtnrow">
+    <button class="B Bg" id="btnIN">Siguiente ▶</button>
+    <button class="B Bk" id="btnIS">Saltar intro</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 4: MENÚ ═══════════════════════════════════════════ -->
+<div id="sMenu" class="SC">
+  <canvas id="mBg" width="800" height="460"
+    style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  <div class="menu-ui">
+    <div class="mtitle">PULGUI</div>
+    <div class="mtitle" style="color:#fff;font-size:40px;margin-top:-18px;">SIN CASA</div>
+    <div class="msub">❖ UNA AVENTURA MICROSCÓPICA ❖</div>
+    <div class="madv">🌿 Explora · Combate · Sobrevive 🌿</div>
+    <div class="mbtns">
+      <button class="B Bg" id="btnPlay" style="font-size:18px;padding:16px 44px;">
+        ▶ &nbsp;JUGAR
+      </button>
+      <button class="B Bk" id="btnWard" style="min-width:220px;">
+        👒 &nbsp;VESTIDOR
+      </button>
+    </div>
+    <div class="mhint">
+      ⌨️ &nbsp;← → mover &nbsp;|&nbsp; ↑ Z ESPACIO saltar &nbsp;|&nbsp; X disparar &nbsp;|&nbsp; Q cambiar arma
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 5: MAPA DEL MUNDO ════════════════════════════════ -->
+<div id="sMap" class="SC">
+  <div class="map-wrap">
+    <div class="map-title">🗺️ MAPA DEL JARDÍN</div>
+    <div class="map-player" id="mapPl">Jugando como: Pulgui</div>
+    <div style="position:relative;">
+      <div class="map-road"></div>
+      <div class="map-nodes" id="mapNodes"></div>
+    </div>
+    <div class="map-info" id="mapInfo">
+      <h3 id="miTitle">Selecciona un nivel</h3>
+      <p id="miDesc">Haz clic en un nodo para ver información</p>
+    </div>
+    <div class="brow">
+      <button class="B Bg" id="btnMapGo">▶ Entrar al nivel</button>
+      <button class="B Bk" id="btnMapBack">← Menú</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 6: VESTIDOR ════════════════════════════════════════ -->
+<div id="sWard" class="SC">
+  <div class="ward-wrap">
+    <div class="ward-title" id="wTitle">👒 VESTIDOR</div>
+    <p style="font-size:12px;color:#666;margin-top:-14px;">
+      Toca / clic para equipar · Los gorros se ganan completando niveles
+    </p>
+    <div class="ward-grid" id="wGrid"></div>
+    <div class="ward-preview">
+      <p style="font-size:11px;color:#f5a623;letter-spacing:1px;">VISTA PREVIA</p>
+      <canvas id="wPrev" width="66" height="78"></canvas>
+      <p id="wPrevName" style="font-size:12px;color:#ccc;">Sin gorro</p>
+    </div>
+    <div class="brow">
+      <button class="B Bg" id="btnWardBack">← Volver</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 7: JUEGO ══════════════════════════════════════════ -->
+<div id="sGame" class="SC">
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hs">🐾 <span class="hn" id="hName">Pulgui</span></div>
+    <div class="hsp"></div>
+    <div class="hs" id="hhearts"></div>
+    <div class="hsp"></div>
+    <div class="hs" id="hammo"></div>
+    <div class="hs" id="hwpn" style="color:#FFD700;font-size:11px;">🔫 Pistolita</div>
+    <div class="hsp"></div>
+    <div class="hs">PTS: <span class="hv" id="hpts">0</span></div>
+    <div id="hlvlp">
+      NIVEL <span id="hlvln">1</span>/4 · <span id="hlvlnm">Jardín</span>
+    </div>
+  </div>
+  <!-- Canvas de juego -->
+  <canvas id="gCv" width="800" height="460"></canvas>
+  <!-- Controles táctiles (móvil) -->
+  <div id="tctrl">
+    <div class="tdpad">
+      <div class="tb tu" id="tU">↑</div>
+      <div class="tb tl" id="tL">←</div>
+      <div class="tb td2" id="tD">↓</div>
+      <div class="tb tr" id="tR">→</div>
+    </div>
+    <div class="tacts">
+      <div class="tb tb-wp" id="tQ">Q</div>
+      <div class="tb tb-jp" id="tJ">🦘</div>
+      <div class="tb tb-sh" id="tX">🔫</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DIALOGO (flota sobre el juego) ══════════════════════════ -->
+<div id="dlgOv">
+  <div class="dlgbox">
+    <canvas class="dlg-av" id="dlgAv" width="46" height="52"></canvas>
+    <div class="dlg-body">
+      <div class="dlg-who" id="dlgWho"></div>
+      <div class="dlg-txt" id="dlgTxt"></div>
+    </div>
+    <button class="dlg-btn" id="dlgBtn">Siguiente ▶</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 8: NIVEL COMPLETADO ══════════════════════════════ -->
+<div id="sClear" class="SC">
+  <canvas id="cStars" width="800" height="460"></canvas>
+  <div class="ccard">
+    <div class="ctitle">🏆 ¡NIVEL COMPLETADO!</div>
+    <div class="clvn" id="cLvN"></div>
+    <canvas id="cTrophy" width="80" height="80"></canvas>
+    <div class="rew" id="cHatBox">
+      <div class="rew-l">🎁 GORRO DESBLOQUEADO</div>
+      <canvas id="cHatCv" width="66" height="78"></canvas>
+      <div class="rew-v" id="cHatN"></div>
+    </div>
+    <div class="rew" id="cWpnBox" style="display:none;">
+      <div class="rew-l">🔫 NUEVA ARMA DESBLOQUEADA</div>
+      <div class="rew-v" id="cWpnN"></div>
+    </div>
+    <div class="cscore" id="cScore"></div>
+    <div class="brow">
+      <button class="B Bg" id="btnCNext">Siguiente nivel ▶</button>
+      <button class="B Bk" id="btnCMap">Ver mapa</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 9: GAME OVER ══════════════════════════════════════ -->
+<div id="sOver" class="SC">
+  <div class="ocard">
+    <div class="otitle">💀 ELIMINADA</div>
+    <canvas id="oPv" width="66" height="78" style="margin:4px 0;"></canvas>
+    <div class="oquote" id="oQ"></div>
+    <div class="oscore" id="oSc"></div>
+    <div class="brow">
+      <button class="B Br" id="btnOR">↩ Reintentar</button>
+      <button class="B Bk" id="btnOM">← Menú</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 10: CINEMÁTICA FINAL ════════════════════════════ -->
+<div id="sEnd" class="SC">
+  <canvas id="eCv" width="800" height="460"></canvas>
+  <div class="end-btn">
+    <button class="B Bg" id="btnEndN">Siguiente ▶</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 11: CARTA ════════════════════════════════════════ -->
+<div id="sLetter" class="SC" style="overflow-y:auto;align-items:flex-start;padding:20px 0;">
+  <div class="letter-wrap">
+    <div class="letter-paper">
+      <div class="letter-header">
+        <div class="letter-seal">🐾</div>
+        <div>
+          <div class="letter-from">DE: PULGUI · PARA: EL JUGADOR</div>
+          <div class="letter-title" id="ltTitle">Carta de aventura</div>
+        </div>
+      </div>
+      <div class="letter-body" id="ltBody"></div>
+      <div class="letter-sig">
+        Con todo mi cariño,<br>
+        <strong id="ltName">Pulgui</strong>
+        <span class="letter-paw">🐾</span>
+      </div>
+    </div>
+    <div class="lbtn">
+      <button class="B Bg" id="btnLtClose">Cerrar carta ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 12: CRÉDITOS ═════════════════════════════════════ -->
+<div id="sCred" class="SC">
+  <canvas id="credBg" width="800" height="460"
+    style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  <div class="cred-scroll">
+    <div class="cred-inner" id="credInner">
+
+      <div class="cred-title">🏠 FIN DE LA AVENTURA</div>
+      <canvas id="credPv" width="90" height="105"
+        style="margin:8px 0;image-rendering:pixelated;"></canvas>
+      <div class="cred-bye" id="credBye"></div>
+      <div class="cred-score" id="credSc"></div>
+
+      <div class="cred-divider"></div>
+
+      <!-- DEDICATORIA en créditos -->
+      <div class="cred-section">
+        <div class="cred-role">✦ DEDICADO CON AMOR A ✦</div>
+        <div class="cred-name"
+          style="font-size:22px;color:#f5a623;text-shadow:0 0 20px rgba(245,166,35,.5);">
+          Jesús Sánchez Fragozo
+        </div>
+        <div style="font-size:13px;color:#aaa;font-style:italic;margin-top:4px;">
+          "Y sus grandes ideas que hicieron posible esta aventura"
+        </div>
+      </div>
+
+      <div class="cred-divider"></div>
+      <div class="cred-section">
+        <div class="cred-role">DESARROLLADORA</div>
+        <div class="cred-name">Dolche Sanchez (DMSF)</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-section">
+        <div class="cred-role">HISTORIA &amp; CONCEPTO</div>
+        <div class="cred-name">Jesús Sánchez Fragozo</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-section">
+        <div class="cred-role">DISEÑO &amp; DIÁLOGOS</div>
+        <div class="cred-name">Claude AI</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-section">
+        <div class="cred-role">PROTAGONISTA</div>
+        <div class="cred-name">Pulgui 🐾</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-section">
+        <div class="cred-role">INSPIRACIÓN REAL</div>
+        <div class="cred-name">Fido 🐕 (el perro más mojador del jardín)</div>
+      </div>
+      <div class="cred-divider"></div>
+
+      <div style="font-size:13px;color:#888;font-style:italic;max-width:400px;line-height:1.8;">
+        "A veces las mejores historias nacen de las personas<br>
+        que más queremos."
+      </div>
+
+      <div class="cred-divider"></div>
+      <div class="cred-thanks">¡GRACIAS POR JUGAR! 🐾</div>
+      <div style="font-size:11px;color:#444;margin-top:6px;letter-spacing:1px;">
+        Pulgui Sin Casa © 2025 · DMSF
+      </div>
+
+    </div>
+  </div>
+  <div style="position:relative;z-index:10;margin-top:auto;padding:12px;">
+    <button class="B Bg" id="btnCredMenu" style="display:none;">🏠 Menú principal</button>
+  </div>
+</div>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
+<script src="game.js"></script>
+
+</body>
+</html>
